@@ -1,5 +1,10 @@
 # Audio Fading Circuit
 
+Figure 1 - Audio Mixing and Amplification
+
+![AudioMixingAndAmplification](https://user-images.githubusercontent.com/27197663/201046406-d5612c8d-ea08-4a79-a687-3dfec6d023ea.png)
+
+
 The ADPCM signal and the CD audio left and right channels can be faded out at 2 different rates via register 180Fh; 2.5s or 6s. In normal operation i.e. when not fading is applied, TR6 (A144) is constantly saturated by pulling the base to GND via R33 and this allows C12 to charge to 5V via R39. When fading is enabled, the IC output (which I expect to be an open collector output) to pull up the base to 5V and thus stop saturation. This will have the effect of discharging C12 through R40 in fast fading mode and through R40 and R41 in slow fading mode. The fading mode is controlling TR7: when the IC pulls the base up, it is saturated which makes it short R41 giving the fast fading mode. When the IC output is floating, the base no longer receives current and the transistor is open giving the slow fading mode.
 
 C12 Charging and Discharging
